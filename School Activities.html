@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأنشطة المدرسية | معرض الصور</title>
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #1c1e21;
+            --primary: #27ae60;
+            --primary-dark:#1a5276;
+            --accent-blue:#3498db;
+            --accent: #e67e22;
+        }
+
+        .dark-mode {
+            --bg: #0f0f0f;
+            --card: #1e1e1e;
+            --text: #ffffff;
+            --primary: #2ecc71;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            transition: 0.4s;
+            padding-bottom: 20px;
+        }
+
+        header {
+            background: var(--card);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 { margin: 10px 0; font-size: 1.5rem; color: var(--primary); }
+        
+        .back-home-container {
+            margin-top: 15px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(26, 82, 118, 0.2);
+        }
+
+        .theme-btn {
+            position: absolute;
+            left: 10px;
+            top: 15px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: var(--card);
+            cursor: pointer;
+            color: var(--text);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* حاوية الصور المتجاوبة */
+        .grid-container {
+            display: grid;
+            /* تجعل الصور تترتب: 2 في الموبايل، و3 أو 4 في الكمبيوتر */
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            z-index: 5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 150px; /* طول مناسب للموبايل والكمبيوتر */
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .card-info {
+            padding: 10px 5px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        /* نافذة العرض (Lightbox) */
+        .lightbox {
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { 
+            max-width: 100%; 
+            max-height: 80vh; 
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        .close-btn { 
+            position: absolute; 
+            top: 20px; 
+            right: 25px; 
+            color: white; 
+            font-size: 35px; 
+            cursor: pointer; 
+            background: rgba(255,255,255,0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* تحسينات إضافية للكمبيوتر */
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            .img-wrapper {
+                height: 220px;
+            }
+            header h1 { font-size: 2rem; }
+            .card-info h3 { font-size: 1rem; }
+            .theme-btn { left: 30px; top: 30px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header> 
+    <button class="theme-btn" id="theme-toggle">تبديل المظهر 🌙</button>
+    <h1>نشاطات المدرسة</h1>
+    <p>تصفح ذكرياتنا المدرسية والرياضية</p>
+    <div class="back-home-container">
+        <a href="content.html" class="back-btn">الرجوع إلى المحتوى</a>
+    </div>
+</header>
+
+<div class="grid-container" id="gallery-wrapper">
+    </div>
+
+<div class="lightbox" id="lightbox">
+    <span class="close-btn" onclick="closeLB()">&times;</span>
+    <img id="lb-img" src="">
+</div>
+
+<script>
+    const myPhotos = [
+        { src: "Images/daheha 2.jpeg", title: "تكريم مسابقة العباقرة الجيل الثالث" },
+        { src: "Images/daq.jpeg", title: "تكريم مسابقة العباقرة الجيل الثاني" },
+        { src: "Images/daheha 2 original.jpeg", title: "تكريم مسابقة العباقرة الجيل الأول" },
+        { src: "Images/foot final.jpeg", title: "دوري كرة القدم في المدرسة" },
+        { src: "Images/kora.jpeg", title: "الفريق الفائز بدوري كرة القدم 2025" },
+        { src: "Images/foot winner.jpeg", title: "الفريق الفائز بدوري كرة القدم 2024" },
+        { src: "Images/school.jpeg", title: "المدرسة من الخارج" },
+        { src: "Images/z.jpeg", title: "المتفوقون في الإذاعة المدرسية" },
+        { src: "Images/ممم.jpeg", title: "الطابور الصباحي" },
+        { src: "Images/ka.jpeg", title: "الطابور الصباحي" },
+        { src: "Images/iii.jpeg", title: "تكريم المعلمين في المدرسة" },
+        { src: "Images/tr.jpeg", title: "تكريم الإذاعة المدرسية" }
+    ];
+
+    const container = document.getElementById('gallery-wrapper');
+
+   // عرض الصور بشكل صحيح
+    myPhotos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `
+            <div class="section-badge">ألبوم ${index + 1}</div>
+            <div class="img-wrapper" onclick="openLB('${photo.src}')">
+                <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+            </div>
+            <div class="card-info">
+                <h3>${photo.title}</h3>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+    // وظائف الـ Lightbox
+    function openLB(src) {
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden'; 
+    }
+    
+    function closeLB() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = 'auto'; 
+    }
+
+    // تبديل الوضع (الليلي / النهاري)
+    document.getElementById('theme-toggle').onclick = function() {
+        document.body.classList.toggle('dark-mode');
+        this.textContent = document.body.classList.contains('dark-mode') ? "الوضع النهاري ☀️" : "الوضع الليلي 🌙";
+    };
+
+    // إغلاق النافذة عند الضغط في أي مكان خارج الصورة
+    document.getElementById('lightbox').onclick = function(e) {
+        if(e.target == this) closeLB();
+    }
+</script>
+
+</body>
+</html>

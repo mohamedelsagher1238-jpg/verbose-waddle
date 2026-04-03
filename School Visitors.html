@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض صور زوار مدرسة شبرا العنب</title>
+    
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 15px; /* تقليل الحواف قليلاً للموبايل */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery-title {
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            font-size: 1.5rem; /* حجم مناسب للموبايل والكمبيوتر */
+        }
+
+        /* شبكة الصور - تعديل ذكي للتجاوب */
+        .image-grid {
+            display: grid;
+            /* هنا السر: سيقوم المتصفح بتحديد عدد الأعمدة تلقائياً بناءً على عرض الشاشة */
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
+            gap: 15px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* كارت الصورة */
+        .image-card {
+            position: relative;
+            height: 150px; /* تقليل الارتفاع قليلاً ليناسب شاشات الموبايل بجانب بعضها */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            background: #fff;
+        }
+
+        /* تحسين العرض في الكمبيوتر (الشاشات الأكبر من 768 بكسل) */
+        @media (min-width: 768px) {
+            .image-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            .image-card {
+                height: 200px;
+            }
+            .gallery-title {
+                font-size: 2rem;
+            }
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* تأثير الزوم والشفافية */
+        .image-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* جعل الطبقة تظهر عند اللمس في الموبايل أو المرور في الكمبيوتر */
+        .image-card:active .overlay,
+        .image-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            color: white;
+            padding: 5px 12px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            font-size: 12px;
+        }
+
+        /* نافذة العرض الكبيرة (Lightbox) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            padding: 10px;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            object-fit: contain;
+        }
+
+        /* تنسيق زر الرجوع المدمج */
+        .floating-back-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .floating-back-btn:hover {
+            transform: scale(1.05);
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 class="gallery-title">زوار المدرسة</h2>
+
+    <div class="image-grid">
+        <div class="image-card" onclick="openLightbox('error1.jpg')">
+            <img src="Images/error1.jpg" alt="Visitor 1">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error66.jpeg')">
+            <img src="Images/error66.jpeg" alt="Visitor 2">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error3.jpeg')">
+            <img src="Images/error3.jpeg" alt="Visitor 3">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error4.jpeg')">
+            <img src="Images/error4.jpeg" alt="Visitor 4">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error5.jpeg')">
+            <img src="Images/error5.jpeg" alt="Visitor 5">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error6.jpeg')">
+            <img src="Images/error6.jpeg" alt="Visitor 6">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error7.jpeg')">
+            <img src="Images/error7.jpeg" alt="Visitor 7">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error8.jpeg')">
+            <img src="Images/error8.jpeg" alt="Visitor 8">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error9.jpeg')">
+            <img src="Images/error9.jpeg" alt="Visitor 9">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error10.jpeg')">
+            <img src="Images/error10.jpeg" alt="Visitor 10">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error11.jpeg')">
+            <img src="Images/error11.jpeg" alt="Visitor 11">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error12.jpeg')">
+            <img src="Images/error12.jpeg" alt="Visitor 12">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error13.jpeg')">
+            <img src="Images/error13.jpeg" alt="Visitor 13">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error14.jpeg')">
+            <img src="Images/error14.jpeg" alt="Visitor 14">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error15.jpeg')">
+            <img src="Images/error15.jpeg" alt="Visitor 15">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error16.jpeg')">
+            <img src="Images/error16.jpeg" alt="Visitor 16">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error17.jpeg')">
+            <img src="Images/error17.jpeg" alt="Visitor 17">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error18.jpeg')">
+            <img src="Images/error18.jpeg" alt="Visitor 18">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+        <div class="image-card" onclick="openLightbox('error19.jpg')">
+            <img src="Images/error19.jpg" alt="Visitor 19">
+            <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+        </div>
+       <div class="image-card" onclick="openLightbox('error20.jpeg')">
+    <img src="Images/error20.jpeg" alt="Visitor 20">
+    <div class="overlay"><span>تكبير الصورة 🔍</span></div>
+</div>
+    </div>
+
+    <a href="content.html" class="floating-back-btn">
+       <span></span> العودة للمحتوى
+    </a>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Full View">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // منع التمرير خلف الصورة
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto'; // إعادة التمرير
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+
+</body>
+</html>

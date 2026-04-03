@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول الحصص</title>
+    <style>
+        /* تنسيق عام للجسم */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* تنسيق شريط التنقل الأساسي */
+        .navbar {
+            background-color: #333;
+            padding: 0;
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* زر المنيو للموبايل - مخفي في الكمبيوتر */
+        .menu-toggle {
+            display: none;
+            color: white;
+            background: #444;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            border-bottom: 2px solid #ff9800;
+        }
+
+        .nav-links {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        /* تجهيز القائمة المنسدلة */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 10;
+            top: 100%;
+            right: 0;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .dropdown-content a {
+            color: black !important;
+            padding: 12px 16px;
+            display: block;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+        }
+
+        /* التفاعل في الكمبيوتر */
+        @media (min-width: 769px) {
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        }
+
+        .nav-links li a:hover {
+            background-color: #444;
+            color: #ff9800; 
+        }
+
+        header {
+            background-color:#3456b4;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 { margin: 0; color: #a3a0a0; font-size: 1.8rem; }
+        p.subtitle { color: #a3a0a0; margin-top: 5px; }
+
+        /* تنسيق قسم معلومات الجداول */
+        .info-section {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            width: 90%;
+        }
+
+        .info-section h2 {
+            color: #554a4a;
+            border-right: 5px solid #ff9800;
+            padding-right: 15px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        /* تنسيق مربعات التوقيت */
+        .time-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-card {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 15px 10px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 3px solid #ff9800;
+        }
+
+        .time-card b { display: block; color: #333; font-size: 0.9rem; }
+        .time-card span { color: #ff9800; font-weight: bold; }
+
+        /* تعديلات الموبايل (أهم جزء) */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; } /* إظهار زر القائمة */
+            
+            .nav-links {
+                display: none; /* إخفاء القائمة في البداية */
+                flex-direction: column;
+                background-color: #333;
+            }
+
+            .nav-links.active { display: flex; } /* إظهارها عند الضغط */
+
+            .dropdown-content {
+                position: static; /* جعل القائمة المنسدلة جزء من القائمة الطولية */
+                width: 100%;
+                background-color: #444;
+                box-shadow: none;
+            }
+
+            .dropdown-content a {
+                color: white !important;
+                padding-right: 40px; /* إزاحة لليمين لتبدو مندرجة */
+                background-color: #555;
+            }
+
+            .dropdown.open .dropdown-content {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>اعرف جدولك</h1>
+    <p class="subtitle"><b>جدول الحصص للصف الأول والثاني الثانوي</b></p>
+</header>
+
+<nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰ القائمة الرئيسية</div>
+    
+    <ul class="nav-links" id="navLinks">
+        <li><a href="About School.html">عن المدرسه</a></li>
+
+        <li class="dropdown">
+            <a href="javascript:void(0)" onclick="toggleDropdown(this)">جداول أولى ثانوي ▼</a>
+            <div class="dropdown-content">
+                <a href="Timetable1-1.html">أولى أول</a>
+                <a href="Timetable1-2.html">أولى ثاني</a>
+                <a href="Timetable3-1.html">أولى ثالث</a>
+                <a href="Timetable4-1.html">أولى رابع</a>
+                <a href="Timetable5-1.html">أولى خامس</a>
+                <a href="Timetable6-1.html">أولى سادس</a>
+            </div>
+        </li>
+
+        <li class="dropdown">
+            <a href="javascript:void(0)" onclick="toggleDropdown(this)">جداول ثانية ثانوي ▼</a>
+            <div class="dropdown-content">
+                <a href="Timetable2-1.html">ثانية أول</a>
+                <a href="Timetable2-2.html">ثانية ثاني</a>
+                <a href="Timetable3-2.html">ثانية ثالث</a>
+                <a href="Timetable4-2.html">ثانية رابع</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+<main class="info-section">
+    <h2>حول جداول الحصص المدرسية</h2>
+    <p>مرحباً بك في قسم الجداول. نهدف لتسهيل وصولك لمواعيد حصصك اليومية بكل دقة.</p>
+    
+    <div class="time-details">
+        <div class="time-card"><b>موعد الطابور</b><span>7:45 ص</span></div>
+        <div class="time-card"><b>مدة الحصة</b><span>45 دقيقة</span></div>
+        <div class="time-card"><b>موعد الفسحة</b><span>بعد الرابعة</span></div>
+        <div class="time-card"><b>مدة الفسحة</b><span>15 دقيقة</span></div>
+        <div class="time-card"><b>موعد الانصراف</b><span>1:30 ظ</span></div>
+    </div>
+
+    <ul>
+        <li>اختر سنتك الدراسية من القائمة بالأعلى.</li>
+        <li> اضغط على اسم فصلك لعرض الجدول .</li>
+    </ul>
+    
+    <div style="background-color: #fff3e0; padding: 15px; border-right: 4px solid #ff9800; border-radius: 5px; margin-top: 20px; font-weight: bold;">
+        * تنبيه: يرجى مراجعة الصفحة دورياً للتحديثات.
+    </div>
+</main>
+
+<script>
+    // وظيفة فتح وإغلاق القائمة الرئيسية في الموبايل
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+    }
+
+    // وظيفة فتح القوائم المنسدلة باللمس للموبايل
+    function toggleDropdown(element) {
+        if (window.innerWidth <= 768) {
+            const parent = element.parentElement;
+            parent.classList.toggle('open');
+        }
+    }
+</script>
+
+</body>
+</html>

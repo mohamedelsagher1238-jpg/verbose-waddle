@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الأمان المتقدمة</title>
+    <style>
+        :root {
+            --primary-dark: #1a5276;
+            --safe-color: #2ecc71;
+            --accent-blue: #3498db;
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --text-main: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f7;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        .safety-vault {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--glass-white);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .safety-hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-blue) 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .safety-hero h1 {
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .safety-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            background: #fff;
+        }
+
+        .info-card {
+            padding: 35px;
+            background: #f8fbff;
+            border-radius: 25px;
+            border: 1px solid #eef2f6;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--safe-color);
+        }
+
+        .info-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .info-card h3 {
+            color: var(--primary-dark);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--safe-color);
+            padding-right: 15px;
+        }
+
+        .info-card p {
+            line-height: 1.9;
+            color: #5d6d7e;
+            font-size: 1.05rem;
+        }
+
+        .features-row {
+            padding: 40px 50px;
+            background: #fdfdfd;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .feature-tag {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .feature-tag b {
+            color: var(--safe-color);
+            font-size: 1.2rem;
+        }
+
+        /* تنسيق قسم الأزرار المدمج */
+        .back-home-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background: #fdfdfd;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            color: white;
+        }
+
+        /* زر الرئيسية - لون أخضر */
+        .home-style {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        /* زر حول المدرسة - لون أزرق */
+        .info-style {
+            background: linear-gradient(135deg, #1a5276, #3498db);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+            filter: brightness(1.1);
+        }
+
+        .safety-footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .safety-hero h1 { font-size: 2rem; }
+            .info-grid { padding: 25px; }
+            .back-btn { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="safety-vault">
+    <header class="safety-hero">
+        <h1>درع الأمان التعليمي </h1>
+        <p>نحن لا نبني عقولاً فقط، بل نحمي مستقبلاً كاملاً في بيئة تسودها الطمأنينة</p>
+    </header>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <i></i>
+            <h3>رقابة رقمية شاملة</h3>
+            <p>نعتمد على أحدث أنظمة الذكاء الاصطناعي في المراقبة البصرية؛ حيث تغطي الكاميرات كل زاوية في المجمع بدقة 4K، مما يضمن تدخلاً فورياً في أي لحظة ويحقق أقصى درجات الانضباط والأمان.</p>
+        </div>
+
+        <div class="info-card">
+            <i></i>
+            <h3>الأمان الإنساني والتربوي</h3>
+            <p>فريق الأمن لدينا ليس مجرد حراسة، بل هم كوادر مدربة تربوياً على فن احتواء الطلاب والتعامل برقي مع أولياء الأمور، لضمان أن تظل المدرسة دائماً مساحة للود والاحترام المتبادل.</p>
+        </div>
+
+        <div class="info-card">
+            <i></i>
+            <h3>الاستعداد للطوارئ</h3>
+            <p>تم تزويد المجمع بـ 30 طفاية حريق من أحدث الأنواع و8 خزانات مياه عملاقة، مع وجود أنظمة إنذار مبكر حساسة وخطط إخلاء ذكية يتم تدريب الطلاب عليها بانتظام لتصبح ثقافة وقائية لديهم.</p>
+        </div>
+
+        <div class="info-card">
+            <i></i>
+            <h3>أمان "صفر تنمر"</h3>
+            <p>نؤمن بأن الأمان النفسي هو المحرك الأول للإبداع، لذا نطبق سياسات صارمة لحماية الطلاب من أي ضغط نفسي أو تنمر، ونوفر إشرافاً دقيقاً في الفسحة والممرات لضمان سلامة الجميع.</p>
+        </div>
+
+        <div class="info-card">
+            <i></i>
+            <h3>بنية تحتية آمنة</h3>
+            <p>تصميم المباني يراعي أعلى معايير السلامة الإنشائية، من مخارج طوارئ واسعة، وإضاءة ليلية كاشفة، وأسوار مرتفعة مؤمنة، لتكون مدرستنا هي "الحصن المنيع" الذي يطمئن له قلب كل أب وأم.</p>
+        </div>
+
+        <div class="info-card">
+            <i></i>
+            <h3>الحماية الصحية</h3>
+            <p>أمان الطلاب يشمل صحتهم أيضاً؛ لذا نوفر عيادة مدرسية متكاملة تتابع الحالات الصحية يومياً، مع نظام تعقيم دوري للفصول والمرافق لضمان بيئة تعليمية صحية وخالية من المخاطر.</p>
+        </div>
+    </div>
+
+    <div class="features-row">
+        <div class="feature-tag"><b>✓</b> 8 خزانات مياه</div>
+        <div class="feature-tag"><b>✓</b> 30 طفاية حريق</div>
+        <div class="feature-tag"><b>✓</b> مراقبة 24/7</div>
+        <div class="feature-tag"><b>✓</b> إشراف تربوي كامل</div>
+    </div>
+
+    <div class="back-home-container">
+        <a href="index.html" class="back-btn home-style">
+            <span></span> العودة للرئيسية
+        </a>
+        <a href="About School.html" class="back-btn info-style">
+            <span></span> حول المدرسة
+        </a>
+    </div>
+
+    <footer class="safety-footer">
+             مدرسة شبرا العنب الثانويه المشتركه .. حيث يلتقي العلم بالأمان المطلق
+    </footer>
+</div>
+
+</body>
+</html>

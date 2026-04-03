@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنجازات ميس نعمة</title>
+    <style>
+        :root {
+            --main-color: #1e3a8a;
+            --primary-dark: #1a5276;
+            --accent-color: #c5a022;
+            --bg-color: #f4f7f6;
+            --accent-blue:#3498db;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            --card-hover-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-wrapper { padding: 40px 20px; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h1 { color: var(--main-color); font-size: 2.5rem; margin-bottom: 10px; }
+
+        .back-home-container { text-align: right; max-width: 1200px; margin: 0 auto 30px auto; }
+        .back-btn {
+            display: inline-block; padding: 12px 30px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-dark));
+            color: white; text-decoration: none; border-radius: 50px;
+            font-weight: bold; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(26, 82, 118, 0.2);
+        }
+        .back-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* --- كروت الإنجازات --- */
+        .achievements-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: #fff; border-radius: 15px; overflow: hidden;
+            box-shadow: var(--card-shadow); border: 1px solid #eee; transition: 0.4s;
+        }
+        .achievement-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); border-color: var(--accent-color); }
+
+        .card-img-container { width: 100%; height: 220px; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .achievement-card:hover .card-img { transform: scale(1.1); }
+
+        .card-body { padding: 20px; text-align: center; }
+        .achievement-label {
+            display: inline-block; background: var(--accent-color); color: white;
+            padding: 4px 20px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px;
+        }
+        .card-body h3 { color: var(--main-color); margin: 10px 0; font-size: 1.5rem; }
+        .card-body p { color: #666; line-height: 1.7; }
+
+        /* --- قسم الفيديو (تأثير Hover بدون أيقونة) --- */
+        .video-custom-section {
+            max-width: 750px;
+            margin: 0 auto 50px auto;
+        }
+
+        .video-card-dev {
+            background: white; border-radius: 25px; overflow: hidden;
+            box-shadow: var(--card-shadow); border: 2px solid #eee; position: relative;
+            transition: all 0.5s ease; /* حركة ناعمة للكارت */
+        }
+
+        /* تأثير الارتفاع والظل عند الوقوف بالماوس */
+        .video-card-dev:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--accent-blue);
+        }
+
+        .video-frame {
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            overflow: hidden; /* ضروري لعمل زووم داخلي */
+        }
+
+        .video-frame video { 
+            width: 100%; 
+            max-height: 420px; 
+            object-fit: contain; 
+            transition: transform 0.6s ease; /* سرعة الزووم */
+        }
+
+        /* تأثير الزووم للفيديو */
+        .video-card-dev:hover .video-frame video {
+            transform: scale(1.06);
+        }
+
+        .hd-badge {
+            position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6);
+            color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 0.75rem; z-index: 10;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <header>
+            <div class="back-home-container">
+                <a href="content.html" class="back-btn">الرجوع إلى المحتوى</a>
+            </div>
+        </header>
+
+        <div class="section-header">
+            <h1>سجل إنجازات الأستاذة نعمة العسران</h1>
+            <p style="color: #888;">فخر مدرستنا ورمز العطاء الإداري</p>
+        </div>
+
+        <div class="achievements-container">
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/نعمه50.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>الاستاذة نعمة العسران</h3>
+                    <p>مديرة مدرسة شبرا العنب الثانوية المشتركة</p>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/شهاده5.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>التفوق الإداري</h3>
+                    <p>الحصول على المركز الأول من وزارة التربية والتعليم للتميز في قيادة المدرسة.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/شهاده 3.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>التميز الوظيفي</h3>
+                    <p>شهادة تقدير لدورها الفعال في تطوير المنظومة التعليمية بالمدرسة.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/رواد العممم.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>رواد العمل</h3>
+                    <p>تكريم خاص لجهودها الميدانية في تحسين البيئة المدرسية.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/شهاده 1.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>شهادة تقدير</h3>
+                    <p>الحصول على شهادة تقدير من وزارة التربية والتعليم للتميز في قيادة المدرسة.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-img-container"><img src="Images/شهاده 2.jpeg" class="card-img"></div>
+                <div class="card-body">
+                    <span class="achievement-label">إنجازات</span>
+                    <h3>التميز الإداري</h3>
+                    <p>الحصول على شهادة تقدير من وزارة التربية والتعليم للتميز في قيادة المدرسة.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #ddd; margin: 60px 0;">
+
+        <div class="video-custom-section">
+            <div class="section-header" style="text-align: right; margin-bottom: 20px;">
+                <h2 style="color: var(--main-color); border-right: 5px solid var(--accent-color); padding-right: 15px; display: inline-block; font-size: 1.5rem;"> الاستاذة نعمة العسران</h2>
+                <p class="wet">مديرة مدرسة شبرا العنب الثانوية المشتركة</p>
+            </div>
+
+            <div class="video-card-dev">
+                <div class="hd-badge">الاستاذة نعمه</div>
+                <div class="video-frame">
+                    <video controls preload="auto" poster="نعمه50.jpeg">
+                        <source src="Images/نعمه عسران.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-body" style="text-align: right; padding: 20px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; animation: pulse 1.5s infinite;"></span>
+                        <strong style="color: var(--main-color); font-size: 1.1rem;">ابيات شعر بسيطة من طالبة لمديرتها… تقديرًا لكل ما قدمته من مجهود لترتقى بمدرستها لاعلى المستوايات</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

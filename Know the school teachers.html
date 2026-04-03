@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كادر المعلمين | مدرسة شبرا العنب</title>
+    <style>
+         :root {
+            --primary-dark:#1a5276;
+            --accent-blue:#3498db;
+            --gold:#f1c40f;
+            --soft-white: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* --- تصميم النافذة الترحيبية الاحترافية --- */
+        .welcome-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .welcome-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: scale(0.8);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .welcome-overlay.active .welcome-box {
+            transform: scale(1);
+        }
+
+        .welcome-box i {
+            font-size: 50px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box h2 {
+            margin: 0 0 10px;
+            color: var(--primary-dark);
+        }
+
+        .welcome-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .welcome-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        /* --- باقي تنسيقاتك الأصلية --- */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .back-home-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(26, 82, 118, 0.2);
+            font-size: 0.9em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .teacher-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .teacher-info {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        .teacher-info h3 {
+            margin: 5px 0;
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+
+        .teacher-info p {
+            margin: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+        }
+
+        .modal-wrapper {
+            display: flex;
+            flex-direction: row-reverse;
+            max-width: 900px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-image-container {
+            flex: 1;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            width: 100%;
+            height: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .modal-text-container {
+            flex: 1.2;
+            padding: 50px 40px;
+            background: #fff;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-text-container b {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: block;
+            opacity: 0;
+            animation: textReveal 0.6s ease forwards 0.2s;
+        }
+
+        .modal-text-container .job-title {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+            margin-bottom: 25px;
+            display: block;
+            border-right: 4px solid var(--gold);
+            padding-right: 15px;
+            opacity: 0;
+            animation: textReveal 0.6s ease forwards 0.4s;
+        }
+
+        .modal-text-container .desc-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            opacity: 0;
+            animation: textReveal 0.8s ease forwards 0.6s;
+        }
+
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2100;
+        }
+
+        @media (max-width: 768px) {
+            .modal-wrapper {
+                flex-direction: column;
+                margin: 20px;
+            }
+            .modal-text-container {
+                padding: 30px 20px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-box">
+        <span>✨</span>
+        <h2>مرحباً بك!</h2>
+        <p>يمكنك الضغط على <b>صورة أي معلم</b> للتعرف على سيرته الذاتية ودوره المتميز في مدرستنا.</p>
+        <button class="welcome-btn" onclick="closeWelcome()">حسناً، فهمت</button>
+    </div>
+</div>
+
+<header>
+    <h1>نخبة معلمي مدرسة شبرا العنب</h1>
+    <p>صناع الأجيال ومنارات العلم</p>
+    <div class="back-home-container">
+        <a href="About School.html" class="back-btn">حول المدرسة</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="teachers-grid">
+        <div class="teacher-card">
+            <img src="Images/نعمه.jpeg" alt="مديرة المدرسة" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة نعمة العسران</h3>
+                <p>مديرة المدرسة</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/مني3.jpeg" alt="مدرسة البرمجة" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة منى بيومي</h3>
+                <p>مدرسة البرمجة</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-04 at 9.12.21 AMv.jpeg" alt="مدرسة العلوم" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة رشا عواد</h3>
+                <p>مدرسة العلوم المتكاملة</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.30 AMf.jpeg" alt="مدرسة فلسفة" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة هناء دبور</h3>
+                <p>مدرسة فلسفة ومنطق</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.30 AMosama.jpeg" alt="مدرس فرنسي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ أسامة</h3>
+                <p>مدرس اللغة الفرنسية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.30 AMff.jpeg" alt="مدرسة فرنسي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة هبة فايز</h3>
+                <p>مدرسة لغة فرنسية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.30 AMx.jpeg" alt="مدرسة فلسفة" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة مروة علي</h3>
+                <p>مدرسة فلسفة ومنطق</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.29 AMc.jpeg" alt="مدرسة فيزياء" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة هيام عفيفي</h3>
+                <p>مدرسة فيزياء</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.29 AM.jpeg" alt="مدرس تاريخ" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ أحمد توفيق</h3>
+                <p>مدرس تاريخ</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.30 AMd.jpeg" alt="مدرس انجليزي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ محمود محمد</h3>
+                <p>أستاذ لغة إنجليزية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.35.28 AM.jpeg" alt="مدرس عربي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ بشير علي</h3>
+                <p>مدرس اللغة العربية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 12.34.52 PM.jpeg" alt="مدرسة رياضيات" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة فاطمة صبيح</h3>
+                <p>مدرسة رياضيات</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.59.52 AM.jpeg" alt="مدرس عربي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ هشام محمد</h3>
+                <p>مدرس اللغة العربية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 12.34.58 PM.jpeg" alt="مدرس جغرافيا" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ عبد الحميد</h3>
+                <p>مدرس  جغرافيا</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 11.59.52 AMرر.jpeg" alt="مدرسة تاريخ" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة فاطمة موسى</h3>
+                <p>مدرسة تاريخ</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 12.51.42 PM.jpeg" alt="مدرسة كيمياء" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة أسماء سعيد</h3>
+                <p>مدرسة كيمياء</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 1.43.12 PMرضا.jpeg" alt="مدرس عربي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ رضا السعيد</h3>
+                <p>مدرس اللغة العربية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-05 at 1.44.26 PMطارق.jpeg" alt="مدرس تاريخ" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ طارق حموده</h3>
+                <p>مدرس تاريخ</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-08 at 11.30.10 AM.jpeg" alt="مدرسة علوم" class="teacher-image">
+            <div class="teacher-info">
+                <h3> الأستاذة نجوي ابراهيم</h3>
+                <p>مدرسة العلوم</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/WhatsApp Image 2026-03-08 at 12.08.20 PM.jpeg" alt="مدرس انجليزي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ محمد الطاهر</h3>
+                <p>مدرس اللغة الإنجليزية</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/محمد حسان.jpeg" alt="مدرس عربي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ محمد حسان</h3>
+                <p>مدرس اللغة العربية</p>
+            </div>
+        </div>
+ <div class="teacher-card">
+            <img src="Images/هاله.jpeg" alt="مدرسة رياضيات" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة هاله</h3>
+                <p>مدرسة اقتصاد منزلى</p>
+            </div>
+        </div>
+        <div class="teacher-card">
+            <img src="Images/ميري.jpeg" alt="اخصائية" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة ماري كامل</h3>
+                <p>أخصائية اجتماعية</p>
+            </div>
+        </div>
+
+         <div class="teacher-card">
+            <img src="Images/ايمان.jpeg" alt="اخصائية" class="teacher-image">
+            <div class="teacher-info">
+                <h3> الاستاذه ايمان </h3>
+                <p> مدرسه رياضيات </p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/الاستاذه ميرفت سعيد2.jpeg" alt="اخصائية" class="teacher-image">
+            <div class="teacher-info">
+                <h3> الاستاذه ميرفت سعيد </h3>
+                <p> مدرسه رياضيات </p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/محمد عبد الحليم.jpeg" alt="مدرس زراعة" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذ محمد عبد الحليم</h3>
+                <p> مدرس مجال زراعى </p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <img src="Images/غادة.jpeg" alt="مدرسة انجليزي" class="teacher-image">
+            <div class="teacher-info">
+                <h3>الأستاذة غادة الدالي</h3>
+                <p>مدرسة اللغة الإنجليزية</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <div class="modal-wrapper">
+        <div class="modal-image-container">
+            <img class="modal-content" id="imgFull">
+        </div>
+        <div class="modal-text-container" id="caption">
+            </div>
+    </div>
+</div>
+
+<footer>
+    <p>جميع الحقوق محفوظة © 2026 | مدرسة شبرا العنب الثانوية</p>
+</footer>
+
+<script>
+    // وظيفة إظهار الرسالة الاحترافية
+    window.onload = function() {
+        setTimeout(() => {
+            document.getElementById('welcomeOverlay').classList.add('active');
+        }, 500); // تظهر بعد نصف ثانية من التحميل
+    };
+
+    function closeWelcome() {
+        document.getElementById('welcomeOverlay').classList.remove('active');
+    }
+
+    // باقي الكود البرمجي الخاص بالمودال
+    var modal = document.getElementById("imageModal");
+    var modalImg = document.getElementById("imgFull");
+    var captionText = document.getElementById("caption");
+    var closeBtn = document.getElementsByClassName("close-modal")[0];
+
+    const subjectDescriptions = {
+        "مديرة المدرسة": "قائدة تدير المنظومة التعليمية برؤية ثاقبة، تضع مصلحة الطالب فوق كل اعتبار وتسعى للارتقاء بمستوى المدرسة عالمياً.",
+        "مدرسة البرمجة": "مهندسة العقول الرقمية؛ تغرس في الطلاب لغات المستقبل، وتحولهم من مستهلكين للتكنولوجيا إلى مبدعين ومبرمجين لها.",
+        "مدرسة العلوم المتكاملة": "خبيرة في كشف أسرار الطبيعة، تدمج بين فروع العلم لتقدم للطالب رؤية شاملة وتفاعلية حول كيفية عمل الكون من حولنا.",
+        "مدرسة العلوم": "مبدعة في تبسيط النظريات العلمية، تحول الحصص إلى رحلات استكشافية مثيرة داخل المختبرات وفي عالم الأحياء والكيمياء.",
+        "مدرسة فلسفة ومنطق": "رائدة في بناء الشخصية الفكرية؛ تعلم الطلاب كيف يفكرون لا فيما يفكرون، وتنمي فيهم روح التحليل والنقد البناء والمنطق السليم.",
+        "مدرس اللغة الفرنسية": "سفير الثقافة؛ يتقن فن تعليم لغة 'موليير' بأسلوب شيق يسهل على الطالب استيعاب النطق والقواعد ببراعة.",
+        "مدرسة لغة فرنسية": "تجمع بين الرقي في الأداء والدقة في التعليم، تفتح للطلاب آفاقاً جديدة للتحدث بلغة عالمية ثانية بكل ثقة وإتقان.",
+        "مدرسة فيزياء": "مفسرة قوانين الكون؛ تحول الفيزياء من معادلات صعبة إلى تجارب ملموسة، وتربط الطاقة والحركة بالواقع الذي نعيشه يومياً.",
+        "مدرس تاريخ": "حارس الذاكرة الوطنية؛ يسرد الأحداث بأسلوب قصصي ملهم، يربط عظمة الماضي بتحديات الحاضر ليبني وعياً تاريخياً أصيلاً.",
+        "مدرسة تاريخ": "مؤرخة مبدعة تربط الطلاب بجذورهم الحضارية، وتغرس فيهم قيم الولاء والانتماء من خلال دراسة الشخصيات والأحداث العظيمة.",
+        "مدرس تاريخ وجغرافيا": "خبير الزمان والمكان؛ يرسم للطلاب خارطة العالم ويشرح لهم تضاريس الأرض وتطور الشعوب عبر العصور ببراعة منقطعة النظير.",
+        "أستاذ لغة إنجليزية": "خبير اللغويات؛ يمتلك مهارة فائقة في كسر حاجز الخوف من اللغة، ويؤهل الطلاب للتواصل العالمي بطلاقة لغوية واحترافية.",
+        "مدرس اللغة الإنجليزية": "مطور المهارات اللغوية؛ يركز على المحادثة والاستماع بأساليب حديثة تجعل اللغة الإنجليزية ممتعة وسهلة المنال لكل الطلاب.",
+        "مدرسة اللغة الإنجليزية": "متميزة في غرس قواعد وأساسيات اللغة، تتابع كل طالب بدقة لضمان وصوله إلى أعلى مستويات الإجادة في القراءة والكتابة.",
+        "مدرس اللغة العربية": "فارس لغة ؛ يغرس في القلوب حب البيان والبلاغة، ويحمي الهوية العربية من خلال تعليم النحو والأدب بأسلوب أدبي رفيع.",
+        "مدرسة رياضيات": "عقل هندسي متميز؛ تبسط المسائل المعقدة وتنمي الذكاء الحسابي، مما يجعل مادة الرياضيات هي المفضلة لدى الطلاب.",
+        "مدرسة كيمياء": "ساحرة المختبر؛ تشرح تفاعلات العناصر بوضوح مذهل، وتدرب الطلاب على الدقة العلمية والبحث التجريبي في عالم الذرات والجزيئات.",
+        "أخصائية اجتماعية": "القلب النابض للمدرسة؛ المستشارة الأمينة التي تدعم الطلاب نفسياً وتربوياً، وتوفر لهم بيئة اجتماعية متوازنة ومريحة للنجاح.",
+        "مدرس اقتصاد زراعي": "رائد الاستدامة؛ يعلم الطلاب قيمة الأرض وكيفية إدارة الموارد الغذائية، ويربط التعليم الأكاديمي بالتنمية البيئية والإنتاج."
+    };
+
+    document.querySelectorAll('.teacher-card').forEach(card => {
+        card.onclick = function(){
+            modal.style.display = "block";
+            var img = this.querySelector('.teacher-image');
+            var name = this.querySelector('h3').innerText;
+            var job = this.querySelector('p').innerText;
+            
+            var description = subjectDescriptions[job] || "أحد الركائز الأساسية في مدرستنا، يتميز بالإخلاص في العمل والقدرة العالية على إيصال المعلومة وبناء جيل من المتفوقين.";
+
+            captionText.innerHTML = "";
+            modalImg.src = img.src;
+
+            setTimeout(() => {
+                captionText.innerHTML = `
+                    <b>${name}</b>
+                    <span class="job-title">${job}</span>
+                    <div class="desc-text">${description}</div>
+                `;
+            }, 50);
+
+            document.body.style.overflow = "hidden";
+        }
+    });
+
+    closeBtn.onclick = function() { 
+        modal.style.display = "none"; 
+        document.body.style.overflow = "auto";
+    }
+    window.onclick = function(event) { 
+        if (event.target == modal) { 
+            modal.style.display = "none"; 
+            document.body.style.overflow = "auto";
+        } 
+    }
+</script>
+
+</body>
+</html>

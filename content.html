@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محتوى مدرسة شبرا العنب | سجل الإنجازات</title>
+    <style>
+        :root {
+            --primary-dark:#1a5276;
+            --accent-blue:#3498db;
+            --gold:#f1c40f;
+            --soft-white: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- تنسيقات القائمة المنسدلة --- */
+        .nav-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: 2px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 15px;
+            margin-top: 10px;
+            overflow: hidden;
+            right: 0;
+        }
+
+        /* الكلاس الذي يتم تفعيله بالجافا سكريبت */
+        .dropdown-content.show-menu {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        .PT{
+            line-height: 2;
+            font-size: 1.15rem;
+            color: #ffffff;
+            text-align: justify;
+            text-align: center;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            transition: 0.3s;
+            text-align: right;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* تأثير الزر عند فتح القائمة */
+        .dropdown.active-btn .dropbtn {
+            background-color: var(--gold);
+            color: #2c3e50;
+            border-color: var(--gold);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        header {
+            background: linear-gradient(rgba(26, 82, 118, 0.85), rgba(44, 62, 80, 0.9)), url('school-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 90px 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--gold);
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -60px auto 40px;
+            padding: 20px;
+        }
+
+        .content-section {
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.07);
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        .content-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .welcome-box {
+            border-top: 5px solid var(--accent-blue);
+            background: linear-gradient(to bottom left, #ffffff, #f7fbff);
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            border-right: 6px solid var(--gold);
+            padding-right: 20px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        p {
+            line-height: 2;
+            font-size: 1.15rem;
+            color: #000000;
+            text-align: justify;
+        }
+
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .highlight-list li {
+            background: #fdfdfd;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 3px solid var(--gold);
+            font-weight: 500;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .stat-card h3 {
+            font-size: 2.6rem;
+            color: var(--accent-blue);
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #2c3e50;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .highlight-list { grid-template-columns: 1fr; }
+            .nav-container { right: 50%; transform: translateX(50%); top: 10px; width: 80%; text-align: center;}
+            .dropbtn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="dropdown" id="dropdownWrapper">
+            <button class="dropbtn" onclick="toggleMenu(event)"> المحتوى ▾</button>
+            <div class="dropdown-content" id="dropdownList">
+                <a href="School Talents.html"> مواهب المدرسة</a>
+                <a href="School Activities.html"> الأنشطة المدرسية</a>
+                <a href="The Perfect Mother.html"> الأم المثالية</a>
+                <a href="Student Memories.html"> ذكريات الطلاب</a>
+                <a href="School Visitors.html"> زوار المدرسة</a>
+                <a href="Achievement of miss nehme.html"> إنجازات المديره </a>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 0;">
+            </div>
+        </div>
+    </div>
+
+    <h1>مجمع شبرا العنب التعليمي</h1>
+    <p class="PT">صرح تعليمي متميز.. يبني أجيال الغد</p>
+    <a href="index.html" class="back-btn">  العودة للرئيسية</a>
+</header>
+
+<div class="container">
+    <section class="content-section welcome-box">
+        <h2>مرحبًا بكم في صفحة المحتوى</h2>
+        <p>تضم هذه الصفحة مجموعة من اللحظات والإنجازات التي تعكس روح مدرستنا وتميّزها:</p>
+        <ul class="highlight-list">
+            <li>إنجازات الإدارة وتطوير المدرسة</li>
+            <li>الأنشطة المدرسية الحماسية</li>
+            <li>توثيق ذكريات الطلاب الجميلة</li>
+            <li>استقبال زوار المدرسة الكرام</li>
+            <li>الاحتفاء بنماذج "الأم المثالية"</li>
+            <li>قصص الإبداع والابتكار</li>
+        </ul>
+    </section>
+
+    <section class="content-section">
+        <h2>قلعة العلم والتربية</h2>
+        <p>ليست مدرسة شبرا العنب الثانوية مجرد مبانٍ وفصول، بل هي <strong>كيان تعليمي شامخ</strong> يضرب بجذوره في أعماق التربية والتعليم.</p>
+    </section>
+
+    <section class="content-section">
+        <h2>قوة بشرية لا تُقهر</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><h3>+300</h3><p>طالب يطمح للمستقبل</p></div>
+            <div class="stat-card"><h3>نخبة</h3><p>من أكفأ المعلمين</p></div>
+            <div class="stat-card"><h3>خدمات</h3><p>شاملة ومتكاملة</p></div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>جميع الحقوق محفوظة © 2026 | مدرسة شبرا العنب الثانوية - منارة المستقبل</p>
+</footer>
+
+<script>
+    // وظيفة تبديل القائمة عند الضغط
+    function toggleMenu(event) {
+        event.stopPropagation(); 
+        const dropdownList = document.getElementById("dropdownList");
+        const dropdownWrapper = document.getElementById("dropdownWrapper");
+        
+        dropdownList.classList.toggle("show-menu");
+        dropdownWrapper.classList.toggle("active-btn");
+    }
+
+    // إغلاق القائمة عند الضغط في أي مكان خارجها
+    window.onclick = function(event) {
+        if (!event.target.matches('.dropbtn')) {
+            const dropdownList = document.getElementById("dropdownList");
+            const dropdownWrapper = document.getElementById("dropdownWrapper");
+            
+            if (dropdownList.classList.contains('show-menu')) {
+                dropdownList.classList.remove('show-menu');
+                dropdownWrapper.classList.remove('active-btn');
+            }
+        }
+    }
+
+    // وظيفة الـ Scroll Reveal لظهور العناصر تدريجياً
+    function reveal() {
+        var reveals = document.querySelectorAll(".content-section");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("show");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    window.onload = reveal;
+</script>
+
+</body>
+</html>

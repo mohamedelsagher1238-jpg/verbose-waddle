@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubra Al-Anab School</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: #3456b4;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #2762e2;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        section {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* تنسيق الأهداف المطور */
+        .goals-container {
+            background: #ffffff;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-right: 6px solid #2563eb;
+        }
+
+        .goals-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        details {
+            background: #f0f7ff;
+            color: #1e3a8a;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid #dbeafe;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        details[open] {
+            background: #ffffff;
+            border: 1px solid #2563eb;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.1);
+        }
+
+        /* تعديل السهم: يظهر في الجهة اليسرى وينقلب */
+        summary {
+            font-weight: bold;
+            font-size: 17px;
+            outline: none;
+            list-style: none; /* إخفاء سهم المتصفح الافتراضي */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* شكل السهم وهو مغلق (لأسفل) */
+        summary::after {
+            content: "▼";
+            font-size: 12px;
+            color: #2563eb;
+            transition: 0.3s ease;
+        }
+
+        /* شكل السهم وهو مفتوح (لأعلى) */
+        details[open] summary::after {
+            content: "▲";
+        }
+
+        /* إخفاء السهم الافتراضي في متصفحات Safari/Chrome */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .goal-content {
+            padding: 15px 10px;
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.8;
+            border-top: 1px dashed #cbd5e1;
+            margin-top: 10px;
+            text-align: justify;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            display: inline-block;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            vertical-align: top;
+        }
+
+        .social-section {
+            background: #e7eaf3;
+            margin: 20px auto;
+            max-width: 900px;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .fb-card {
+            display: inline-flex;
+            align-items: center;
+            background: #1877F2;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.3);
+            direction: ltr; 
+        }
+
+        .fb-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(24, 119, 242, 0.5);
+            background: #166fe5;
+        }
+
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        #topBtn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 15px;
+            font-size: 18px;
+            display: none;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 24px; }
+            .card { display: block; width: 90%; margin: 15px auto; }
+            nav { flex-direction: column; }
+            .social-section { padding: 20px 10px; margin: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مدرسة شبرا العنب الثانوية</h1>
+    <p>صرح تعليمي متميز لبناء جيل المبدعين</p>
+</header>
+
+<nav>
+    <a href="content.html">المحتوي</a>
+    <a href="support.html">الدعم الفني</a>
+    <a href="Frame Website Designer.html">فريق مصمم الموقع</a>
+    <a href="About School.html">حول المدرسة</a>
+</nav>
+
+<section>
+    <div class="goals-container">
+        <h2 style="color: #1e3a8a; margin-top: 0; margin-bottom: 20px;"> رؤية وأهداف المدرسة الاستراتيجية</h2>
+        <div class="goals-list">
+            
+            <details>
+                <summary>تحقيق التميز الأكاديمي الشامل</summary>
+                <div class="goal-content">
+                    تضع مدرسة شبرا العنب الثانوية التحصيل العلمي على رأس أولوياتها، حيث نهدف إلى تطبيق أحدث معايير الجودة التعليمية. يسعى هذا الهدف إلى رفع مستويات التحصيل الدراسي لدى جميع الطلاب من خلال خطط علاجية للمتعثرين وبرامج إثرائية للمتفوقين، مما يضمن حصول طلابنا على أعلى الدرجات في الشهادة الثانوية وتأهيلهم للالتحاق بكليات القمة.
+                </div>
+            </details>
+
+            <details>
+                <summary>تنمية الشخصية القيادية والمهارات الحياتية</summary>
+                <div class="goal-content">
+                    نؤمن بأن التعليم لا يقتصر على الكتب فقط، لذا نهدف إلى بناء شخصية الطالب بشكل متكامل. يتضمن ذلك تعزيز الثقة بالنفس، فن الخطابة، والقدرة على اتخاذ القرار. كما نركز على غرس القيم الأخلاقية والوطنية، وتدريب الطلاب على مهارات العمل الجماعي والقيادة من خلال اتحاد الطلاب والأنشطة المدرسية المختلفة ليكونوا قادة في مجتمعاتهم مستقبلاً.
+                </div>
+            </details>
+
+            <details>
+                <summary>دمج التكنولوجيا والتحول الرقمي في التعليم</summary>
+                <div class="goal-content">
+                    تماشياً مع رؤية مصر 2030، تهدف المدرسة إلى تفعيل منظومة التعلم الإلكتروني بشكل كامل. نحن نعمل على تدريب الطلاب والمعلمين على استخدام المنصات التعليمية الحديثة، وبنك المعرفة المصري، والوسائط المتعددة داخل الفصول. الهدف هو تحويل الطالب من متلقٍ للمعلومة إلى باحث عنها، مما يسهل عملية التعلم الذاتي ويواكب التطور التكنولوجي العالمي.
+                </div>
+            </details>
+
+            <details>
+                <summary>رعاية الموهوبين ودعم الابتكار العلمي</summary>
+                <div class="goal-content">
+                    تمتلك مدرسة شبرا العنب الثانوية بيئة خصبة لاكتشاف المبدعين في مجالات البرمجة، العلوم، الرسم، والشعر. يهدف هذا المحور إلى توفير الدعم الفني والمادي للمبتكرين الصغار، وإشراكهم في المسابقات المحلية والدولية (مثل مسابقات آيسف للعلوم والهندسة)، مما يساهم في بناء جيل قادر على إيجاد حلول إبداعية لمشكلات المجتمع.
+                </div>
+            </details>
+
+            <details>
+                <summary>تفعيل الشراكة المجتمعية والبيئية</summary>
+                <div class="goal-content">
+                    نهدف إلى جعل المدرسة مركزاً إشعاعياً لقرية شبرا العنب والمناطق المجاورة. يسعى هذا الهدف إلى توثيق الروابط بين المدرسة وأولياء الأمور والمؤسسات المحلية، وتنظيم حملات توعية بيئية وصحية، ومبادرات خيرية، مما يرسخ لدى الطالب قيم الانتماء للمجتمع وضرورة الحفاظ على البيئة المحيطة به.
+                </div>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>آخر الأخبار</h2>
+    <div class="card">
+        <h3>موعد الامتحانات</h3>
+        <p>تبدأ امتحانات نهاية العام يوم 16 مايو</p>
+    </div>
+    <div class="card">
+        <h3>مسابقة علمية</h3>
+        <p>اشترك الآن في مسابقة البرمجة</p>
+    </div>
+    <div class="card">
+        <h3>طالب الشهر</h3>
+        <p>تهنئة خاصة للطالب المتفوق</p>
+    </div>
+</section>
+
+<section class="social-section">
+    <h2 style="color: #1e3a8a;">تابعنا على فيسبوك</h2>
+    <a href="https://www.facebook.com/groups/668819314607213/?ref=share&mibextid=NSMWBT" target="_blank" class="fb-card">
+        <span>صفحة المدرسة الرسمية</span>
+    </a>
+</section>
+
+<footer>
+    جميع الحقوق محفوظة © 2026 | مدرسة شبرا العنب الثانوية
+</footer>
+
+<button onclick="scrollToTop()" id="topBtn">↑</button>
+
+<script>
+window.onload = function() {
+    if (!localStorage.getItem("welcomeAlertShown")) {
+        alert("اهلا بك في مدرسة شبرا العنب الثانوية 🎓");
+        localStorage.setItem("welcomeAlertShown", "true");
+    }
+};
+
+window.onscroll = function() {
+    let btn = document.getElementById("topBtn");
+    if (document.documentElement.scrollTop > 200) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+};
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم التعليمي | مدرسة شبرا العنب الثانوية</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --success-color: #25d366;
+            --bg-color: #f4f7f6;
+            --white: #ffffff;
+            --error-color: #e74c3c;
+            --warning-color: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--primary-color);
+            scroll-behavior: smooth;
+        }
+
+        /* --- تنسيقات الهيدر وزر العودة --- */
+        .support-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px 50px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            position: relative;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .home-btn:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: -20px auto 50px;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            border-right: 5px solid var(--accent-color);
+            padding-right: 15px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .quick-reports {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .report-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fbff;
+            border: 1px solid #d1e9f9;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .report-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .report-btn i { color: var(--success-color); font-size: 1.2rem; }
+        .report-btn:hover i { color: white; }
+
+        .report-btn .arrow-icon { margin-right: auto; transition: transform 0.3s ease; font-size: 0.8rem; color: #ccc; }
+        .report-btn.active { background: var(--accent-color); color: white; }
+        .report-btn.active i, .report-btn.active .arrow-icon { color: white; }
+        .report-btn.active .arrow-icon { transform: rotate(180deg); }
+
+        .solution-box {
+            display: none; background: #f0f7ff; border-right: 6px solid var(--accent-color); padding: 25px; margin-top: 25px; border-radius: 12px; animation: fadeIn 0.4s ease-in-out; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- تنسيقات الحقول المحدثة --- */
+        .input-group { margin-bottom: 15px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: inherit; outline: none;
+        }
+        
+        .phone-wrapper {
+            display: flex;
+            gap: 8px;
+            direction: ltr;
+        }
+        
+        .phone-wrapper select {
+            width: 110px;
+            font-size: 0.85rem;
+            background-color: #f9f9f9;
+            padding: 8px;
+            cursor: pointer;
+        }
+        
+        .phone-wrapper input {
+            flex: 1;
+        }
+
+        #classGroup, #parentQueryGroup { display: none; }
+        
+        .submit-btn {
+            background-color: var(--success-color); color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: bold; width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        /* --- نافذة التحذير المنبثقة --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px);
+        }
+        .modal-card {
+            background: white; width: 90%; max-width: 450px; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .modal-icon { font-size: 4rem; color: var(--warning-color); margin-bottom: 15px; }
+        .modal-title { font-size: 1.4rem; font-weight: bold; color: var(--primary-color); margin-bottom: 15px; }
+        .modal-text { font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 25px; }
+        
+        .modal-btns { display: flex; gap: 10px; justify-content: center; }
+        .modal-btn { padding: 12px 25px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; flex: 1; }
+        .btn-confirm { background: var(--success-color); color: white; }
+        .btn-confirm:hover { background: #21b858; }
+        .btn-cancel { background: #eee; color: #777; }
+        .btn-cancel:hover { background: #ddd; }
+    </style>
+</head>
+<body>
+
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-card">
+            <i id="modalIcon" class="fas fa-exclamation-triangle modal-icon"></i>
+            <div id="modalTitle" class="modal-title">تنبيه هام جداً</div>
+            <div id="modalText" class="modal-text">
+                يرجى المراسلة فقط <b>كتابةً</b> وعدم الاتصال نهائياً (رن).<br>
+                الالتزام بالتعليمات يضمن سرعة الرد وعدم تعرض رقمك للحظر (البلوك).
+            </div>
+            <div class="modal-btns">
+                <button id="modalConfirmBtn" class="modal-btn btn-confirm" onclick="proceedToWhatsApp()">أوافق ومتابعة</button>
+                <button class="modal-btn btn-cancel" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="support-header">
+        <a href="index.html" class="home-btn">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+        <h1>مركز الدعم التعليمي والتقني</h1>
+        <p>مدرسة شبرا العنب الثانوية</p>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2 class="section-title"><i class="fas fa-paper-plane"></i> طلبات واتساب سريعة</h2>
+            <div class="quick-reports">
+                <a href="#" class="report-btn" onclick="openWarning('طلب جدول الحصص الأسبوعي')">
+                    <i class="fas fa-calendar-alt"></i> جدول الحصص
+                </a>
+                <a href="#" class="report-btn" onclick="openWarning('استفسار عن مجموع الدرجات والشهادات')">
+                    <i class="fas fa-award"></i> المجموع والشهادات
+                </a>
+                <a href="#" class="report-btn" onclick="openWarning('طلب المساعدة في المواد العلمية')">
+                    <i class="fas fa-microscope"></i> دعم المواد العلمية
+                </a>
+                <a href="#" class="report-btn" onclick="openWarning('استفسار عن المصروفات المدرسية')">
+                    <i class="fas fa-money-bill-wave"></i> المصروفات المدرسية
+                </a>
+                <a href="#" class="report-btn" onclick="openWarning('طلب معلومات عن التحويلات')">
+                    <i class="fas fa-exchange-alt"></i> شؤون الطلاب
+                </a>
+                <a href="#" class="report-btn" onclick="openWarning('استفسار عن الأنشطة والمسابقات')">
+                    <i class="fas fa-skating"></i> الأنشطة المدرسية
+                </a>
+            </div>
+        </section>
+
+        <section id="solutionsSection">
+            <h2 class="section-title"><i class="fas fa-tools"></i> بنك الحلول التقنية الفورية</h2>
+            <div class="quick-reports">
+                <div class="report-btn" onclick="toggleSolution(this, 'إذا واجهت مشكلة في التابلت (مثل التهنيج): قم بعمل Restart للجهاز، وتأكد من تحديث نظام Knox Manage.')">
+                    <i class="fas fa-tablet-alt"></i> <span>أعطال التابلت</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+                <div class="report-btn" onclick="toggleSolution(this, 'للاتصال بشبكة المدرسة (School): تأكد من تفعيل Wi-Fi والاقتراب من نقاط البث.')">
+                    <i class="fas fa-wifi"></i> <span>شبكة المدرسة</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+                <div class="report-btn" onclick="toggleSolution(this, 'نسيان الحساب الموحد: يمكنك استعادته عبر موقع (office365.emis.gov.eg) بالرقم القومي وكود الطالب.')">
+                    <i class="fas fa-user-shield"></i> <span>الحساب الموحد</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+                <div class="report-btn" onclick="toggleSolution(this, 'تحديث منصة الامتحان: تأكد دائماً من تحديث تطبيق SwiftAssess قبل الامتحان بـ 24 ساعة.')">
+                    <i class="fas fa-file-signature"></i> <span>منصة الامتحان</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+                <div class="report-btn" onclick="toggleSolution(this, 'للوصول لبنك المعرفة المصري (EKB): استخدم الحساب الموحد الخاص بك للوصول للمصادر.')">
+                    <i class="fas fa-laptop-code"></i> <span>بنك المعرفة</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+                <div class="report-btn" onclick="toggleSolution(this, 'شريحة البيانات: في حال فقدانها، توجه لفرع شركة الاتصالات لاستخراج بدل فاقد فوراً.')">
+                    <i class="fas fa-sim-card"></i> <span>شريحة البيانات</span> <i class="fas fa-chevron-down arrow-icon"></i>
+                </div>
+            </div>
+
+            <div id="solutionDisplay" class="solution-box">
+                <h4 style="margin-top: 0; color: var(--accent-color); font-size: 1.1rem;">
+                    <i class="fas fa-info-circle"></i> تعليمات الدعم الفني:
+                </h4>
+                <p id="solutionContent" style="line-height: 1.6; font-size: 1rem; color: #333;"></p>
+                <p style="font-size: 0.8rem; color: #888; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 5px;">* إذا لم يحل هذا النص مشكلتك، يرجى مراسلتنا بالأسفل.</p>
+            </div>
+        </section>
+
+        <section id="contactSection">
+            <h2 class="section-title"><i class="fab fa-whatsapp"></i> مراسلة شرح تفصيلي</h2>
+            <form id="whatsappForm">
+                <div class="input-group" id="nameGroup">
+                    <label id="nameLabel">الاسم رباعي</label>
+                    <input type="text" id="uName" placeholder="أدخل الاسم هنا..." required>
+                </div>
+                <div class="input-group">
+                    <label>الصف الدراسي / الحالة</label>
+                    <select id="uGrade" onchange="updateUI()" required>
+                        <option value="" disabled selected>اختر صفتك...</option>
+                        <option value="الأول الثانوي">طالب - الصف الأول الثانوي</option>
+                        <option value="الثاني الثانوي">طالب - الصف الثاني الثانوي</option>
+                        <option value="الثالث الثانوي">طالب - الصف الثالث الثانوي</option>
+                        <option value="ولي أمر">ولي أمر</option>
+                        <option value="استفسار عام">استفسار عام</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="parentQueryGroup">
+                    <label>ما هو موضوع استفسارك؟</label>
+                    <select id="parentQueryType" onchange="updateUI()">
+                        <option value="" disabled selected>اختر نوع الاستفسار...</option>
+                        <option value="درجات الشهر">استفسار عن درجات الشهر</option>
+                        <option value="درجات السنة">استفسار عن درجات السنة</option>
+                        <option value="النتيجة النهائية">استفسار عن النتيجة</option>
+                        <option value="حالة الطالب">استفسار عن حالة الطالب (غياب/سلوك)</option>
+                        <option value="سبب الرفد">استفسار عن سبب الرفد</option>
+                        <option value="سبب استدعاء ولي الأمر">استفسار عن سبب استدعاء ولي الأمر</option>
+                        <option value="استفسار آخر">استفسار آخر...</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="classGroup">
+                    <label>الفصل</label>
+                    <select id="uClass">
+                        <option value="" disabled selected>اختر فصلك...</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>رقم الموبايل</label>
+                    <div class="phone-wrapper">
+                        <select id="uCountryCode">
+                           < id="uCountryCode">
+    <optgroup label="الأكثر استخداماً">
+        <option value="20" selected>مصر +20</option>
+        <option value="966">السعودية +966</option>
+        <option value="971">الإمارات +971</option>
+        <option value="1">الولايات المتحدة +1</option>
+    </optgroup>
+
+    <optgroup label="الدول العربية">
+        <option value="973">البحرين +973</option>
+        <option value="213">الجزائر +213</option>
+        <option value="253">جيبوتي +253</option>
+        <option value="249">السودان +249</option>
+        <option value="963">سوريا +963</option>
+        <option value="252">الصومال +252</option>
+        <option value="964">العراق +964</option>
+        <option value="968">عمان +968</option>
+        <option value="970">فلسطين +970</option>
+        <option value="974">قطر +974</option>
+        <option value="965">الكويت +965</option>
+        <option value="961">لبنان +961</option>
+        <option value="218">ليبيا +218</option>
+        <option value="212">المغرب +212</option>
+        <option value="222">موريتانيا +222</option>
+        <option value="967">اليمن +967</option>
+        <option value="962">الأردن +962</option>
+    </optgroup>
+
+    <optgroup label="أوروبا">
+        <option value="355">ألبانيا +355</option>
+        <option value="376">أندورا +376</option>
+        <option value="43">النمسا +43</option>
+        <option value="375">بيلاروسيا +375</option>
+        <option value="32">بلجيكا +32</option>
+        <option value="387">البوسنة والهرسك +387</option>
+        <option value="359">بلغاريا +359</option>
+        <option value="385">كرواتيا +385</option>
+        <option value="357">قبرص +357</option>
+        <option value="420">التشيك +420</option>
+        <option value="45">الدنمارك +45</option>
+        <option value="372">إستونيا +372</option>
+        <option value="358">فنلندا +358</option>
+        <option value="33">فرنسا +33</option>
+        <option value="49">ألمانيا +49</option>
+        <option value="30">اليونان +30</option>
+        <option value="36">المجر +36</option>
+        <option value="354">آيسلندا +354</option>
+        <option value="353">أيرلندا +353</option>
+        <option value="39">إيطاليا +39</option>
+        <option value="371">لاتفيا +371</option>
+        <option value="423">ليختنشتاين +423</option>
+        <option value="370">ليتوانيا +370</option>
+        <option value="352">لوكسمبورج +352</option>
+        <option value="356">مالطا +356</option>
+        <option value="373">مولدوفا +373</option>
+        <option value="377">موناكو +377</option>
+        <option value="382">الجبل الأسود +382</option>
+        <option value="31">هولندا +31</option>
+        <option value="389">مقدونيا الشمالية +389</option>
+        <option value="47">النرويج +47</option>
+        <option value="48">بولندا +48</option>
+        <option value="351">البرتغال +351</option>
+        <option value="40">رومانيا +40</option>
+        <option value="7">روسيا +7</option>
+        <option value="378">سان مارينو +378</option>
+        <option value="381">صربيا +381</option>
+        <option value="421">سلوفاكيا +421</option>
+        <option value="386">سلوفينيا +386</option>
+        <option value="34">إسبانيا +34</option>
+        <option value="46">السويد +46</option>
+        <option value="41">سويسرا +41</option>
+        <option value="380">أوكرانيا +380</option>
+        <option value="44">المملكة المتحدة +44</option>
+        <option value="379">الفاتيكان +379</option>
+    </optgroup>
+
+    <optgroup label="آسيا">
+        <option value="93">أفغانستان +93</option>
+        <option value="374">أرمينيا +374</option>
+        <option value="994">أذربيجان +994</option>
+        <option value="880">بنغلاديش +880</option>
+        <option value="975">بوتان +975</option>
+        <option value="673">بروناي +673</option>
+        <option value="855">كمبوديا +855</option>
+        <option value="86">الصين +86</option>
+        <option value="995">جورجيا +995</option>
+        <option value="91">الهند +91</option>
+        <option value="62">إندونيسيا +62</option>
+        <option value="98">إيران +98</option>
+        <option value="81">اليابان +81</option>
+        <option value="9 Kazakhsta7">كازاخستان +7</option>
+        <option value="996">قيرغيزستان +996</option>
+        <option value="856">لاوس +856</option>
+        <option value="60">ماليزيا +60</option>
+        <option value="960">جزر المالديف +960</option>
+        <option value="976">منغوليا +976</option>
+        <option value="95">ميانمار +95</option>
+        <option value="977">نيبال +977</option>
+        <option value="850">كوريا الشمالية +850</option>
+        <option value="82">كوريا الجنوبية +82</option>
+        <option value="92">باكستان +92</option>
+        <option value="63">الفلبين +63</option>
+        <option value="65">سنغافورة +65</option>
+        <option value="94">سريلانكا +94</option>
+        <option value="886">تايوان +886</option>
+        <option value="992">طاجيكستان +992</option>
+        <option value="66">تايلاند +66</option>
+        <option value="670">تيمور الشرقية +670</option>
+        <option value="90">تركيا +90</option>
+        <option value="993">تركمانستان +993</option>
+        <option value="998">أوزبكستان +998</option>
+        <option value="84">فيتنام +84</option>
+    </optgroup>
+
+    <optgroup label="أفريقيا">
+        <option value="244">أنغولا +244</option>
+        <option value="229">بنين +229</option>
+        <option value="267">بوتسوانا +267</option>
+        <option value="226">بوركينا فاسو +226</option>
+        <option value="257">بوروندي +257</option>
+        <option value="237">الكاميرون +237</option>
+        <option value="238">الرأس الأخضر +238</option>
+        <option value="236">جمهورية أفريقيا الوسطى +236</option>
+        <option value="235">تشاد +235</option>
+        <option value="242">الكونغو +242</option>
+        <option value="225">ساحل العاج +225</option>
+        <option value="240">غينيا الاستوائية +240</option>
+        <option value="251">إثيوبيا +251</option>
+        <option value="241">الغابون +241</option>
+        <option value="220">غامبيا +220</option>
+        <option value="233">غانا +233</option>
+        <option value="224">غينيا +224</option>
+        <option value="254">كينيا +254</option>
+        <option value="231">ليبيريا +231</option>
+        <option value="261">مدغشقر +261</option>
+        <option value="265">ملاوي +265</option>
+        <option value="223">مالي +223</option>
+        <option value="230">موريشيوس +230</option>
+        <option value="258">موزمبيق +258</option>
+        <option value="264">ناميبيا +264</option>
+        <option value="227">النيجر +227</option>
+        <option value="234">نيجيريا +234</option>
+        <option value="250">رواندا +250</option>
+        <option value="221">السنغال +221</option>
+        <option value="248">سيشل +248</option>
+        <option value="232">سيراليون +232</option>
+        <option value="27">جنوب أفريقيا +27</option>
+        <option value="255">تنزانيا +255</option>
+        <option value="228">توغو +228</option>
+        <option value="256">أوغندا +256</option>
+        <option value="260">زامبيا +260</option>
+        <option value="263">زيمبابوي +263</option>
+    </optgroup>
+
+    <optgroup label="الأمريكتين">
+        <option value="1">كندا +1</option>
+        <option value="54">الأرجنتين +54</option>
+        <option value="591">بوليفيا +591</option>
+        <option value="55">البرازيل +55</option>
+        <option value="56">تشيلي +56</option>
+        <option value="57">كولومبيا +57</option>
+        <option value="506">كوستاريكا +506</option>
+        <option value="53">كوبا +53</option>
+        <option value="593">الإكوادور +593</option>
+        <option value="502">غواتيمالا +502</option>
+        <option value="504">هندوراس +504</option>
+        <option value="52">المكسيك +52</option>
+        <option value="505">نيكاراغوا +505</option>
+        <option value="507">بنما +507</option>
+        <option value="595">باراغواي +595</option>
+        <option value="51">بيرو +51</option>
+        <option value="598">أوروغواي +598</option>
+        <option value="58">فنزويلا +58</option>
+    </optgroup>
+
+    <optgroup label="أوقيانوسيا">
+        <option value="61">أستراليا +61</option>
+        <option value="679">فيجي +679</option>
+        <option value="64">نيوزيلندا +64</option>
+        <option value="675">بابوا غينيا الجديدة +675</option>
+    </optgroup>
+                        </select>
+                        <input type="text" id="uContact" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="01xxxxxxxxx" required>
+                    </div>
+                </div>
+
+                <div class="input-group" id="msgGroup">
+                    <label>وصف المشكلة / الطلب</label>
+                    <textarea id="uMsg" rows="4" placeholder="اكتب استفسارك بالتفصيل هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال تفاصيل الطلب عبر واتساب <i class="fab fa-whatsapp"></i></button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        
+        const myNumber = "201024602054"; 
+        let activeBtn = null;
+        let pendingUrl = ""; 
+
+        // تحديث قيود الإدخال بناءً على كود الدولة
+        document.getElementById('uCountryCode').addEventListener('change', function() {
+            const contactInput = document.getElementById('uContact');
+            if (this.value === "20") {
+                contactInput.maxLength = 11;
+                contactInput.placeholder = "01xxxxxxxxx";
+            } else {
+                contactInput.maxLength = 15;
+                contactInput.placeholder = "أدخل رقم الهاتف";
+            }
+        });
+
+        function openWarning(problemOrForm) {
+            const contact = document.getElementById('uContact').value;
+            const countryCode = document.getElementById('uCountryCode').value;
+            const modal = document.getElementById('customModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            const modalIcon = document.getElementById('modalIcon');
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+
+            // تحقق مرن من طول الرقم: لمصر 11 رقم، لغيرها 7 أو أكثر
+            const isValidPhone = (countryCode === "20") ? (contact.length === 11) : (contact.length >= 7);
+
+            if (typeof problemOrForm !== 'string' && !isValidPhone) {
+                modalTitle.innerText = "خطأ في البيانات";
+                modalTitle.style.color = "#e74c3c";
+                modalIcon.className = "fas fa-times-circle modal-icon";
+                modalIcon.style.color = "#e74c3c";
+                modalText.innerHTML = (countryCode === "20") ? "عذراً، يجب إدخال 11 رقم للموبايل المصري." : "عذراً، يرجى إدخال رقم هاتف صحيح للمتابعة.";
+                confirmBtn.innerText = "حسناً، سأقوم بالتعديل";
+                pendingUrl = "ERROR_PHONE";
+                modal.style.display = 'flex';
+                return;
+            }
+
+            modalTitle.innerText = "تنبيه هام جداً";
+            modalTitle.style.color = "var(--primary-color)";
+            modalIcon.className = "fas fa-exclamation-triangle modal-icon";
+            modalIcon.style.color = "var(--warning-color)";
+            modalText.innerHTML = "يرجى المراسلة فقط <b>كتابةً</b> وعدم الاتصال نهائياً (رن).<br>الالتزام بالتعليمات يضمن سرعة الرد وعدم تعرض رقمك للحظر (البلوك).";
+            confirmBtn.innerText = "أوافق ومتابعة";
+            
+            modal.style.display = 'flex';
+            if (typeof problemOrForm === 'string') {
+                const text = encodeURIComponent(`*دعم فني - مدرسة شبرا العنب*\n\nالطلب: ${problemOrForm}`);
+                pendingUrl = `https://wa.me/${myNumber}?text=${text}`;
+            } else {
+                pendingUrl = "FORM_SUBMIT";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+            pendingUrl = "";
+        }
+
+        function proceedToWhatsApp() {
+            if (pendingUrl === "ERROR_PHONE") {
+                closeModal();
+                document.getElementById('uContact').focus();
+                return;
+            }
+
+            if (pendingUrl === "FORM_SUBMIT") {
+                const countryCode = document.getElementById('uCountryCode').value;
+                const contact = document.getElementById('uContact').value;
+                const name = document.getElementById('uName').value;
+                const grade = document.getElementById('uGrade').value;
+                const uClass = document.getElementById('uClass').value || "غير محدد";
+                const msg = document.getElementById('uMsg').value;
+                const queryType = document.getElementById('parentQueryType').value || "عام";
+
+                let fullMsg = `*دعم فني شبرا العنب*\n`;
+                if (grade !== "استفسار عام") {
+                    fullMsg += `*الاسم:* ${name}\n`;
+                }
+                fullMsg += `*الحالة:* ${grade}\n`;
+                
+                if (grade === "ولي أمر") {
+                    fullMsg += `*نوع الاستفسار:* ${queryType}\n`;
+                } else if (grade.includes("الثانوي")) {
+                    fullMsg += `*الفصل:* ${uClass}\n`;
+                }
+                
+                if (msg && document.getElementById('msgGroup').style.display !== "none") {
+                    fullMsg += `*التفاصيل:* ${msg}\n`;
+                }
+                
+                fullMsg += `*هاتف المرسل:* +${countryCode}${contact}`;
+                window.location.href = `https://wa.me/${myNumber}?text=${encodeURIComponent(fullMsg)}`;
+            } else if (pendingUrl !== "") {
+                window.location.href = pendingUrl;
+            }
+            closeModal();
+        }
+
+        function toggleSolution(btn, text) {
+            const display = document.getElementById('solutionDisplay');
+            const content = document.getElementById('solutionContent');
+            if (activeBtn === btn) {
+                display.style.display = 'none';
+                btn.classList.remove('active');
+                activeBtn = null;
+            } else {
+                if (activeBtn) activeBtn.classList.remove('active');
+                content.innerText = text;
+                display.style.display = 'block';
+                btn.classList.add('active');
+                activeBtn = btn;
+                display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function updateUI() {
+            const gradeSelect = document.getElementById('uGrade');
+            const classGroup = document.getElementById('classGroup');
+            const parentGroup = document.getElementById('parentQueryGroup');
+            const parentQuerySelect = document.getElementById('parentQueryType');
+            const nameGroup = document.getElementById('nameGroup');
+            const uName = document.getElementById('uName');
+            const classSelect = document.getElementById('uClass');
+            const nameLabel = document.getElementById('nameLabel');
+            const selectedGrade = gradeSelect.value;
+            
+            const msgArea = document.getElementById('uMsg');
+            const msgGroup = document.getElementById('msgGroup');
+
+            if (selectedGrade === "استفسار عام") {
+                nameGroup.style.display = "none";
+                uName.required = false;
+            } else {
+                nameGroup.style.display = "block";
+                uName.required = true;
+                nameLabel.innerText = (selectedGrade === "ولي أمر") ? "اسم ابنك/ابنتك (الطالب)" : "الاسم رباعي";
+            }
+            
+            if (selectedGrade === "ولي أمر") {
+                parentGroup.style.display = "block";
+                parentQuerySelect.required = true;
+                
+                if (parentQuerySelect.value === "استفسار آخر") {
+                    msgGroup.style.display = "block";
+                    msgArea.required = true;
+                } else {
+                    msgGroup.style.display = "none";
+                    msgArea.required = false;
+                }
+            } else {
+                parentGroup.style.display = "none";
+                parentQuerySelect.required = false;
+                msgGroup.style.display = "block";
+                msgArea.required = true;
+            }
+
+            const classesData = {
+                "الأول الثانوي": ["1/1", "1/2", "1/3", "1/4", "1/5", "1/6"],
+                "الثاني الثانوي": ["2/1", "2/2", "2/3", "2/4", "2/5"],
+                "الثالث الثانوي": ["3/1", "3/2", "3/3", "3/4"]
+            };
+
+            classSelect.innerHTML = '<option value="" disabled selected>اختر فصلك...</option>';
+            if (selectedGrade in classesData) {
+                classGroup.style.display = "block";
+                classSelect.required = true;
+                classesData[selectedGrade].forEach(cls => {
+                    let option = document.createElement("option");
+                    option.value = cls; option.text = cls; classSelect.appendChild(option);
+                });
+            } else {
+                classGroup.style.display = "none";
+                classSelect.required = false;
+            }
+        }
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            openWarning(this);
+        });
+
+        // تفعيل الإعدادات الأولية عند تحميل الصفحة
+        window.onload = () => {
+            document.getElementById('uCountryCode').dispatchEvent(new Event('change'));
+        };
+    </script>
+</body>
+</html>
